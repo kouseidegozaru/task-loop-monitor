@@ -1,0 +1,22 @@
+{
+  "_comment": "タスクの repo 名 → この PC での場所。新しいリポジトリはここに足す。これは例なので、自分の環境に合わせて書き換えて repos.json という名前で保存する。push は true のときだけチェックイン後に push する（既定 false）。debug_db_write が rollback のときだけ、開発DBへ取り消し前提で書き込んで確認する。",
+  "repos": {
+    "サンプル": {
+      "aliases": [
+        "sample"
+      ],
+      "branch": "$/<チーム プロジェクト>/<リポジトリ>",
+      "build": "msbuild4 \"<変更したプロジェクト>.vbproj\" /t:Build /p:Configuration=Debug /m /nologo /v:m /clp:ErrorsOnly",
+      "checkin_comment": "画面名：変更内容",
+      "debug_db": "sqlcmd -S <開発DBサーバー> -d <DB名> -E",
+      "debug_db_write": "rollback",
+      "debug_dir": "C:\\Users\\<ユーザー>\\Documents\\改修デバッグ",
+      "never_checkin": [
+        "*/My Project/licenses.licx"
+      ],
+      "path": "C:\\Users\\<ユーザー>\\Documents\\Visual Studio 2010\\Projects\\<リポジトリ>",
+      "push": false,
+      "vcs": "tfs"
+    }
+  }
+}

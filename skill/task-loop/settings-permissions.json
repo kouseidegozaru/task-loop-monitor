@@ -1,0 +1,11 @@
+{
+  "_comment": "task-loop を無人で回すための許可設定の雛形。~/.claude/settings.json の permissions.allow に、ユーザーが自分で追記する（Claude は許可設定を書き換えない）。git はこの PC に入れてから足す。",
+  "permissions": {
+    "allow": [
+      "PowerShell(tf vc *)",
+      "PowerShell(msbuild4 *)",
+      "PowerShell(sqlcmd *)",
+      "PowerShell(git *)"
+    ]
+  }
+}

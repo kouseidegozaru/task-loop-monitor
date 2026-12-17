@@ -1,0 +1,62 @@
+<Window x:Class="TaskBoard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="タスクリスト" Width="1400" Height="860" MinWidth="960" MinHeight="560"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Fg}"
+        FontFamily="{StaticResource Ui}" FontSize="14"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType" UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- ヘッダー -->
+    <DockPanel Grid.Row="0" Margin="24,16,24,4" LastChildFill="False">
+      <TextBlock Text="タスクリスト" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+      <TextBlock x:Name="Sub" Foreground="{StaticResource Mut}" Margin="14,2,0,0" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+      <Button x:Name="NewBtn" Content="新しいタスク" Style="{StaticResource Pri}" Margin="0" DockPanel.Dock="Right" Click="NewBtn_Click"/>
+      <Button x:Name="RunBtn" Content="今すぐ実行" Style="{StaticResource Btn}" DockPanel.Dock="Right" Click="RunBtn_Click"
+              ToolTip="動かせるタスクがないか確認し、あれば開始します"/>
+      <Button x:Name="DoneBtn" Content="完了済み" Style="{StaticResource Ghost}" Margin="0,0,4,0" DockPanel.Dock="Right" Click="DoneBtn_Click"/>
+      <Button x:Name="LogBtn" Content="ログ" Style="{StaticResource Ghost}" Margin="0,0,8,0" DockPanel.Dock="Right" Click="LogBtn_Click"/>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0" DockPanel.Dock="Right">
+        <TextBlock Text="並列数" Foreground="{StaticResource Mut}" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <ComboBox x:Name="ParallelBox" Width="58" FontSize="13" Padding="6,3,6,3" VerticalAlignment="Center"
+                  ToolTip="同時に走るセッション数の上限（既定5）。変更はすぐ反映され、保存されます"
+                  SelectionChanged="ParallelBox_SelectionChanged"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0" DockPanel.Dock="Right">
+        <Ellipse x:Name="OrchDot" Width="8" Height="8" Fill="#A6A39B" Margin="0,1,8,0"/>
+        <TextBlock x:Name="OrchText" Foreground="{StaticResource Mut}" FontSize="13"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- お知らせ -->
+    <Border x:Name="Note" Grid.Row="1" Visibility="Collapsed" Padding="24,9" Background="#F0EEE6">
+      <DockPanel>
+        <Button x:Name="NoteBtn" Style="{StaticResource Ghost}" DockPanel.Dock="Right" Visibility="Collapsed" Click="NoteBtn_Click"/>
+        <TextBlock x:Name="NoteText" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+
+    <!-- ボード -->
+    <Grid x:Name="Board" Grid.Row="2" Margin="18,10,18,16"/>
+
+    <!-- 詳細パネル -->
+    <Grid x:Name="DetailLayer" Grid.Row="0" Grid.RowSpan="3" Visibility="Collapsed">
+      <Border Background="#401F1E1D" MouseLeftButtonDown="Veil_Click"/>
+      <Border x:Name="DetailPanel" HorizontalAlignment="Right" Width="800" Background="{StaticResource Bg}"
+              BorderBrush="{StaticResource Bd}" BorderThickness="1,0,0,0">
+        <DockPanel>
+          <Border x:Name="DetailBar" DockPanel.Dock="Top" BorderBrush="{StaticResource Bdm}" BorderThickness="0,0,0,1" Padding="24,10"/>
+          <ScrollViewer x:Name="DetailScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="DetailBody" Margin="24,16,24,40"/>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

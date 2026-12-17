@@ -1,0 +1,8 @@
+{
+  "_comment": "Documents\\task-orchestrator\\taskboard.json の例。user_name 以外は書かなくてよい（空文字は既定値）。model は使うモデル名、permission_mode は claude の権限モード、claude は claude.exe の場所、max_parallel は同時に走るセッション総数の上限（1〜20、既定5、画面でも変更可）。",
+  "claude": "",
+  "model": "",
+  "permission_mode": "auto",
+  "user_name": "○○さん",
+  "max_parallel": 5
+}
